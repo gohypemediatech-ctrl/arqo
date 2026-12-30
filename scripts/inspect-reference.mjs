@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+await page.route(/\.(mp4|webm|mov|mp3|wav)(\?|$)/i, route => route.abort());
+await page.goto('https://www.capezzonearchitecture.com/', { waitUntil: 'networkidle' });
+if (await page.locator('.intro__skip').isVisible()) await page.locator('.intro__skip').click();
+await page.waitForTimeout(1200);
+await page.screenshot({ path: '.reference/original-desktop.png' });
+console.log(await page.locator('.hero').evaluate(el => ({ height: el.getBoundingClientRect().height, title: getComputedStyle(el.querySelector('h1')).fontSize })));
+await browser.close();

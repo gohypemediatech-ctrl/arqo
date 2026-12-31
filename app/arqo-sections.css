@@ -1,5 +1,28 @@
 /* ARQO editorial section extensions — strictly reusing the base design system tokens */
 
+/* Tighter, balanced section vertical rhythm (overrides base --section: clamp(96px,13vw,230px)) */
+html .site {
+  --section: clamp(56px, 6.5vw, 108px);
+}
+
+/* Direction-aware pill hover fill (entry/exit from cursor side) */
+html .pill::before {
+  transform: translate(var(--pill-tx, 0%), var(--pill-ty, 101%));
+}
+
+html .pill.is-no-transition::before {
+  transition: none;
+}
+
+html .pill:hover::before {
+  transform: translate(var(--pill-tx, 0%), var(--pill-ty, 101%));
+}
+
+html .pill.is-hovered::before,
+html .pill:focus-visible::before {
+  transform: translate(0%, 0%);
+}
+
 /* Let body.theme-dark drive seamless scroll color transitions across light/dark bands */
 .arqo-section {
   background: transparent;
@@ -217,6 +240,50 @@ body.theme-dark .header.is-scrolled:not(.is-open) .nav__cta:focus-visible span {
 
 .manifesto .manifesto__big--arqo {
   font-size: calc(clamp(2.1rem, 5.4vw, 6.4rem) * var(--scale-title));
+}
+
+/* Featured intro background image + dark readability gradient */
+.featured__intro {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(420px, 58vh, 680px);
+}
+
+.featured__intro-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.featured__intro-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.72;
+}
+
+.featured__intro-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.72) 0%,
+    rgba(10, 10, 10, 0.36) 45%,
+    rgba(10, 10, 10, 0.88) 100%
+  );
+}
+
+.featured__intro-head,
+.featured__intro p.body-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.featured__intro h2 {
+  margin-top: 0;
 }
 
 /* aircenter.space-inspired full-width A — R — Q — O preloader docking into header logo */
@@ -876,23 +943,11 @@ section.wedo.wedo-pinned {
   text-transform: uppercase;
 }
 
-.range-card__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-size: var(--fs-cap);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--fg-soft);
-}
-
 .range-card__title {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-top: 10px;
 }
 
 .range-card__title h4 {
@@ -902,29 +957,13 @@ section.wedo.wedo-pinned {
   line-height: 1.08;
 }
 
-.range-card__summary {
-  margin-top: 8px;
-  color: var(--fg-soft);
-  font-size: calc(0.9rem * var(--scale-text));
-  line-height: 1.6;
-}
-
 .range-card__foot {
-  margin-top: auto;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
-  margin-top: 18px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 12px;
-}
-
-.range-card__spec {
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-soft);
 }
 
 .range-card__price {
@@ -944,16 +983,8 @@ section.wedo.wedo-pinned {
   margin-right: 6px;
 }
 
-.range-meta-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  padding-top: 28px;
-  margin-top: clamp(40px, 5vw, 68px);
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-cap);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+#range {
+  padding-bottom: clamp(48px, 6vw, 84px);
 }
 
 .range-disclaimer {
@@ -1675,10 +1706,8 @@ body.theme-dark section#compare {
   .state-picker {
     margin-bottom: 32px;
   }
-  .range-meta-strip {
-    flex-direction: column;
-    gap: 10px;
-    letter-spacing: 0.2em;
+  #range {
+    padding-bottom: clamp(40px, 9vw, 64px);
   }
   .floorplan-card {
     padding: 16px 12px;

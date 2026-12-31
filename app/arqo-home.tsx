@@ -7,7 +7,6 @@ import {
   NSW_APPROVAL_STEPS,
   NSW_DESIGNS,
   NSW_RULE_STATS,
-  RANGE_TAGS,
   SITE_CHECK_STEPS,
   STATES,
   TRUST_ITEMS,
@@ -569,20 +568,12 @@ export default function ArqoHome({ css }: { css: string }) {
                     <span className="range-card__badge">Render</span>
                   </div>
 
-                  <div className="range-card__meta">
-                    <span>{design.categoryLabel}</span>
-                    <span>{design.state}</span>
-                  </div>
-
                   <div className="range-card__title">
                     <h4>{design.name}</h4>
                     <span className="chapeau">{design.areaLabel}</span>
                   </div>
 
-                  <p className="range-card__summary">{design.summary}</p>
-
                   <div className="range-card__foot">
-                    <span className="range-card__spec">{design.spec}</span>
                     <span className="range-card__price">
                       <small>From</small>
                       {formatAUD(design.price)}
@@ -591,18 +582,6 @@ export default function ArqoHome({ css }: { css: string }) {
                 </article>
               ))}
             </div>
-
-            <div className="range-meta-strip">
-              {RANGE_TAGS.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-
-            <p className="range-disclaimer">
-              New South Wales from-prices include GST. Site works, sewer and stormwater connection,
-              retaining and approval fees are itemised in your fixed quote after the free site
-              check.
-            </p>
           </section>
 
           {/* ── Signature Pinned Scroll Wipe Showcase (reuses .featured) ── */}
@@ -614,6 +593,14 @@ export default function ArqoHome({ css }: { css: string }) {
             aria-labelledby="featured-title"
           >
             <div className="featured__intro">
+              <div className="featured__intro-bg" aria-hidden="true">
+                <img
+                  src="/media/arqo-featured-intro-bg.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <div className="featured__intro-head">
                 <h2 id="featured-title" className="title-caps" data-lines>
                   <span className="line">
@@ -646,9 +633,7 @@ export default function ArqoHome({ css }: { css: string }) {
                   <div className="fslide__shade" />
                   <div className="fslide__content">
                     <div>
-                      <span className="chapeau">
-                        {design.categoryLabel} · {design.areaLabel} · {design.spec}
-                      </span>
+                      <span className="chapeau">{design.areaLabel}</span>
                       <h3 className="fslide__title title-caps">
                         <span className="line">
                           <span>{design.name}</span>
@@ -1022,9 +1007,6 @@ export default function ArqoHome({ css }: { css: string }) {
           >
             <div className="quote-compare-grid">
               <div className="quote-compare__copy">
-                <span className="chapeau" data-fade>
-                  Quote review
-                </span>
                 <h2 id="compare-title" className="title-caps" data-fade>
                   Already have a quote?
                 </h2>

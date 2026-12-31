@@ -66,6 +66,36 @@ export default function SiteInteractions({ language, route }: { language: string
       });
     });
 
+    const getPillOffset = (el: HTMLElement, e: MouseEvent): [string, string] => {
+      const rect = el.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2 || 1);
+      const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1);
+      if (Math.abs(dx) > Math.abs(dy)) {
+        return dx < 0 ? ["-101%", "0%"] : ["101%", "0%"];
+      }
+      return dy < 0 ? ["0%", "-101%"] : ["0%", "101%"];
+    };
+
+    document.querySelectorAll<HTMLElement>(".pill").forEach((pill) => {
+      listen(pill, "mouseenter", (raw) => {
+        const e = raw as MouseEvent;
+        const [tx, ty] = getPillOffset(pill, e);
+        pill.classList.add("is-no-transition");
+        pill.style.setProperty("--pill-tx", tx);
+        pill.style.setProperty("--pill-ty", ty);
+        void pill.offsetWidth;
+        pill.classList.remove("is-no-transition");
+        pill.classList.add("is-hovered");
+      });
+      listen(pill, "mouseleave", (raw) => {
+        const e = raw as MouseEvent;
+        const [tx, ty] = getPillOffset(pill, e);
+        pill.style.setProperty("--pill-tx", tx);
+        pill.style.setProperty("--pill-ty", ty);
+        pill.classList.remove("is-hovered");
+      });
+    });
+
     const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
     const cards = document.querySelectorAll<HTMLElement>(".mosaic .card");
     function filter(category: string, updateUrl = false) {

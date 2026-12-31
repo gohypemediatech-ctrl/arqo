@@ -327,13 +327,6 @@ export default function ArqoHome({ css }: { css: string }) {
               <div className="hero__shade" />
               <div className="hero__content">
                 <div data-hero-lines>
-                  <div className="hero__meta-row" data-hero-fade>
-                    <span className="chapeau">Studios &amp; granny flats · 24–70 m²</span>
-                    <span className="chapeau hero__meta-sep" aria-hidden="true">
-                      /
-                    </span>
-                    <span className="chapeau">NSW · WA · QLD &amp; VIC coming soon</span>
-                  </div>
                   <h1 className="hero__title title-caps">
                     <span className="sr-only">More home. Less mortgage.</span>
                     <span className="line" aria-hidden="true">
@@ -357,15 +350,6 @@ export default function ArqoHome({ css }: { css: string }) {
 
           {/* ── Manifesto / Intro ── */}
           <section id="why" className="manifesto" aria-labelledby="manifesto-title">
-            <div className="manifesto__head">
-              <span className="chapeau" data-fade>
-                Studios &amp; granny flats · 24–70 m²
-              </span>
-              <span className="chapeau" data-fade>
-                NSW · WA · QLD &amp; VIC coming soon
-              </span>
-            </div>
-
             <h2 id="manifesto-title" className="manifesto__big manifesto__big--arqo title-caps">
               <span className="row--1 row">Your tenants enjoy luxury living.</span>
               <span className="row--2 row">You enjoy the best possible rent.</span>
@@ -512,9 +496,6 @@ export default function ArqoHome({ css }: { css: string }) {
           <section id="range" className="arqo-section" aria-labelledby="range-title">
             <div className="arqo-head">
               <div className="arqo-head__main">
-                <span className="chapeau" data-fade>
-                  Designs, prices &amp; rules by state
-                </span>
                 <h2 id="range-title" className="title-caps" data-fade>
                   {currentState.rangeHeadline}
                 </h2>
@@ -544,9 +525,6 @@ export default function ArqoHome({ css }: { css: string }) {
 
             <div className="range-bar">
               <div>
-                <span className="chapeau" style={{ marginBottom: 8 }}>
-                  5 designs in NSW.
-                </span>
                 <h3 className="title-caps">Studios &amp; granny flats.</h3>
               </div>
 
@@ -637,9 +615,6 @@ export default function ArqoHome({ css }: { css: string }) {
           >
             <div className="featured__intro">
               <div className="featured__intro-head">
-                <span className="chapeau" data-fade>
-                  5 designs in NSW
-                </span>
                 <h2 id="featured-title" className="title-caps" data-lines>
                   <span className="line">
                     <span>Studios &amp;</span>

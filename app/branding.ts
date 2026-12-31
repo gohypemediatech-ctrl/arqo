@@ -17,7 +17,7 @@ export function applyBranding(html: string) {
   h = h.replace(/<div class="nav__lang"[^]*?<\/div>/, '');
 
   // ── Hero ──
-  h = h.replace('Architecture &amp; design studio', 'Studios &amp; granny flats &middot; 24&ndash;70 m&sup2;');
+  h = h.replace('Architecture &amp; design studio', '');
   h = h.replace(
     '<span class="sr-only">Luxury interior architecture in Courchevel, the Alps and beyond</span>',
     '<span class="sr-only">More home. Less mortgage. Granny flats and studios across NSW and WA.</span>'
@@ -30,7 +30,7 @@ export function applyBranding(html: string) {
 
   // ── Manifesto / About ──
   h = h.replace('About us', 'Why a granny flat');
-  h = h.replace('Est. in the French Alps', 'NSW &middot; WA &middot; QLD &amp; VIC coming soon');
+  h = h.replace('Est. in the French Alps', '');
   h = h.replace(
     '<span class="row--1 row">From the first sketch</span><span class="row--2 row">to the last object.</span>',
     '<span class="row--1 row">Your backyard.</span><span class="row--2 row">Their new home.</span>'
@@ -58,7 +58,7 @@ export function applyBranding(html: string) {
   h = h.replace('href="/agency/"', 'href="#featured"');
 
   // ── Featured projects → ARQO designs ──
-  h = h.replace('Selected projects', '5 designs in NSW');
+  h = h.replace('Selected projects', '');
   h = h.replace(
     '<span class="line"><span>Luxury hospitality</span></span><span class="line"><span>&amp; private residences</span></span>',
     '<span class="line"><span>Studios</span></span><span class="line"><span>&amp; granny flats.</span></span>'

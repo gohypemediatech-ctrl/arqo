@@ -185,16 +185,13 @@ body.theme-dark .header.is-scrolled:not(.is-open) .nav__cta:focus-visible span {
   }
 }
 
-/* Hero sub-chapeau */
-.hero__meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  align-items: center;
+/* Hero & manifesto spacing adjustments after removing meta chapeau lines */
+.hero__title {
+  margin-top: 0;
 }
 
-.hero__meta-sep {
-  opacity: 0.45;
+.manifesto {
+  padding-top: clamp(56px, 6vw, 104px);
 }
 
 .manifesto__text .lead--sub {
@@ -1650,15 +1647,8 @@ body.theme-dark section#compare {
   .calc-result:nth-child(even) {
     padding-left: 14px;
   }
-  .burger-label,
-  .hero__meta-row .chapeau.hero__meta-sep,
-  .hero__meta-sep {
+  .burger-label {
     display: none;
-  }
-  .hero__meta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
   }
   .arqo-section {
     padding-block: clamp(64px, 15vw, 96px);
@@ -1668,14 +1658,8 @@ body.theme-dark section#compare {
     row-gap: 16px;
   }
   .manifesto {
-    padding-top: clamp(72px, 16vw, 110px);
+    padding-top: clamp(48px, 11vw, 76px);
     padding-bottom: clamp(56px, 12vw, 84px);
-  }
-  .manifesto__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    margin-bottom: 24px;
   }
   .manifesto__grid {
     margin-top: 40px;
